@@ -30,7 +30,10 @@
 .cfg-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0}
 .copy{display:flex;gap:8px}.copy input{flex:1}
 @media(max-width:700px){.oficial{gap:8px}.chip{flex:1 1 45%}.cfg-row{grid-template-columns:1fr}}
-</style><style>#login{display:none}.fora .topbar,.fora main{display:none}.fora #login{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:100vh;padding:24px;text-align:center}#login img{width:96px;border-radius:16px}#login p{max-width:420px;margin:0}#loginMsg{color:#ffb4b4}</style><script src="https://accounts.google.com/gsi/client" async></script></head>
+</style><style>#login{display:none}.fora .topbar,.fora main{display:none}.fora #login{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:100vh;padding:24px;text-align:center}#login img{width:96px;border-radius:16px}#login p{max-width:420px;margin:0}#loginMsg{color:#ffb4b4}</style><script src="https://accounts.google.com/gsi/client" async></script><style>#impressao{display:none}@page{size:A4;margin:14mm}@media print{body.imprimindo{background:#fff;min-height:0}body.imprimindo>*{display:none!important}body.imprimindo>#impressao{display:block!important}}
+.fi{color:#000;font:12pt/1.35 "Times New Roman",Times,serif;break-after:page}.fi:last-child{break-after:auto}.fi header{display:grid;grid-template-columns:80px 1fr 80px;align-items:center;text-align:center;font-weight:700;font-size:14pt;margin-bottom:16px}.fi header img{height:84px;width:auto;justify-self:center}
+.fi table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}.fi td,.fi tr:last-child td{border:1px solid #000;padding:8px 9px;font-size:12pt;color:#000;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}.fi tr{break-inside:avoid}.fi .c{text-align:center}.fi .t{font-weight:700}.fi .alta td{height:80px}.fi footer{color:#000;font-size:10pt;padding:8px 0 0}</style>
+</head>
 <body class="fora">
 <section id="login"><img src="brasao-diocese.jpg" alt="Brasão da Diocese de Parnaíba"><h1>Painel Administrativo</h1><p>Coordenação da catequese · Paróquia Sagrado Coração de Jesus</p><div id="gbtn"></div><p id="loginMsg" role="alert"></p><p><a class="link" href="privacidade.html">Privacidade</a></p></section>
 <header class="topbar"><div class="brand"><span class="logo"><img src="brasao-diocese.jpg" alt=""></span><b>Coordenação da catequese</b></div>
@@ -59,7 +62,7 @@
    <select id="fFaixa"><option value="">Todas as faixas</option><option>Criança</option><option>Jovem</option><option>Adulto</option></select>
    <select id="fSacr"><option value="">Todos os sacramentos</option><option>Batismo</option><option>Primeira Eucaristia</option><option>Crisma</option><option>Matrimônio</option></select>
    <select id="fStatus"><option value="">Todos os status</option><option>Novo</option><option>Contatado</option><option>Em turma</option><option>Desistiu</option></select></div>
-  <div class="meta"><span id="resultCount"></span><span id="updated"></span></div>
+  <div class="meta"><span id="resultCount"></span><button type="button" class="link" id="impLista">Imprimir fichas desta lista</button><span id="updated"></span></div>
   <div class="scroll"><table class="wide"><thead><tr><th>Inscrito</th><th>Faixa</th><th>Idade</th><th>Busca</th><th>Bairro</th><th>Status</th><th>Turma</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
   <div id="empty" class="empty hide"><b>Nenhuma inscrição encontrada</b><p>Altere os filtros ou cadastre uma nova inscrição.</p></div>
  </article>
@@ -95,7 +98,7 @@
   <div class="form-section"><h2>05　Acompanhamento da coordenação</h2><p>Visível só para a coordenação.</p>
    <div class="grid"><label>Status<select name="Status"><option>Novo</option><option>Contatado</option><option>Em turma</option><option>Desistiu</option></select></label><label>Turma<select name="Turma"><option value="">Selecione a turma</option><optgroup label="Crisma"><option>Crisma – Sábado às 15h</option><option>Crisma – Sábado às 17h</option><option>Crisma – Sábado às 19h</option></optgroup></select></label>
     <label class="span4">Observações da coordenação<textarea name="Observações da coordenação"></textarea></label></div></div>
-  <div class="form-actions"><span id="message"></span><a id="zapLink" class="outline hide" target="_blank" rel="noopener">Conversar no WhatsApp</a><button type="button" class="danger-btn hide" id="excluir">Excluir</button><button type="button" class="outline" data-go="lista">Cancelar</button><button type="submit" id="save" class="primary">Salvar inscrição</button></div>
+  <div class="form-actions"><span id="message"></span><a id="zapLink" class="outline hide" target="_blank" rel="noopener">Conversar no WhatsApp</a><button type="button" class="outline hide" id="impFicha">Imprimir ficha</button><button type="button" class="danger-btn hide" id="excluir">Excluir</button><button type="button" class="outline" data-go="lista">Cancelar</button><button type="submit" id="save" class="primary">Salvar inscrição</button></div>
  </form>
 </section>
 
@@ -115,7 +118,7 @@
 
 <footer>Coordenação da catequese <span id="foot">Dados da planilha do Google</span></footer>
 </main>
-<div id="toast"></div>
+<div id="impressao"></div><div id="toast"></div>
 <script>
 var API='https://script.google.com/macros/s/AKfycbw-xI6bom4kxFVQrPfmsFXGl4sG0tA7CT1z8SIyPOGPzhJ-zxU3nYu7BrNZSy0xnOUxDQ/exec',CLIENT_ID='426299126828-g27fi1suagtm7asnplqjvrehopqlt1h8.apps.googleusercontent.com';
 function token(v){try{if(v===undefined)return sessionStorage.getItem('tk')||'';if(v)sessionStorage.setItem('tk',v);else sessionStorage.removeItem('tk')}catch(e){if(v!==undefined)token.v=v}return token.v||''}
@@ -147,6 +150,8 @@ window.addEventListener('DOMContentLoaded',function(){
  $('zap').addEventListener('input',mascara);
  $('zapLink').insertAdjacentHTML('afterend','<a id="convite" class="outline hide" target="_blank" rel="noopener" href="#">Enviar convite do grupo</a>');$('convite').onclick=convidar;
  $('excluir').onclick=excluir;
+ $('impFicha').onclick=function(){var id=f.querySelector('[name="Código"]').value;imprimir(cat.lista.filter(function(x){return x['Código']===id}))};
+ $('impLista').onclick=function(){imprimir(cat.visiveis||[])};
  $('cfg').onsubmit=salvarCfg;
  $('copiar').onclick=function(){var i=$('linkInsc');if(!i.value)return toast('Cole o link primeiro.',true);i.select();try{navigator.clipboard.writeText(i.value).then(function(){toast('Link copiado.')},function(){document.execCommand('copy');toast('Link copiado.')})}catch(x){document.execCommand('copy');toast('Link copiado.')}};
  iniciarLogin();
@@ -176,15 +181,16 @@ function renderLista(){
  var q=norm($('search').value),fx=$('fFaixa').value,sa=$('fSacr').value,st=$('fStatus').value;
  var l=cat.lista.filter(function(x){var t=norm([x['Código'],x.Nome,x.WhatsApp,x.Bairro,x.Turma].join(' '));return (!q||t.indexOf(q)>=0)&&(!fx||x.Faixa===fx)&&(!sa||lst(x['Sacramentos buscados']).indexOf(sa)>=0)&&(!st||(x.Status||'Novo')===st)});
  l.sort(function(a,b){return norm(a.Nome).localeCompare(norm(b.Nome))});
+ cat.visiveis=l;
  $('resultCount').textContent=l.length+' inscrito'+(l.length===1?'':'s');
  $('rows').innerHTML=l.map(function(x){var i=idade(x.Nascimento);return '<tr><td>'+pessoa(x)+'</td><td>'+esc(x.Faixa||'—')+'</td><td>'+(i===''?'—':i+' anos')+'</td><td>'+esc(x['Sacramentos buscados']||'—')+'</td><td>'+esc(x.Bairro||'—')+'</td><td>'+badge(x.Status)+'</td><td>'+esc(x.Turma||'—')+'</td><td><button class="edit" data-edit="'+esc(x['Código'])+'">Editar</button></td></tr>'}).join('');
  $('empty').classList.toggle('hide',l.length>0)}
 function pessoa(x){var n=x.Nome||'Sem nome',ini=n.split(' ').filter(Boolean).slice(0,2).map(function(v){return v[0]}).join('').toUpperCase();return '<div class="person"><span class="avatar">'+esc(ini)+'</span><span><b>'+esc(n)+'</b><small>'+esc(x['Código']||'')+' · '+esc(x.WhatsApp||'Sem WhatsApp')+'</small></span></div>'}
 function badge(v){v=v||'Novo';var c=v==='Desistiu'?'danger':v==='Novo'?'warn':v==='Em turma'?'good':'';return '<span class="badge '+c+'">'+esc(v)+'</span>'}
 function go(p){if(p==='form')reset();document.querySelectorAll('.page').forEach(function(x){x.classList.toggle('active',x.id===p+'Page')});document.querySelectorAll('.nav').forEach(function(x){x.classList.toggle('active',x.dataset.page===p)});$('nav').classList.remove('open');window.scrollTo(0,0)}
-function reset(){f.querySelectorAll('option.extra').forEach(function(o){o.remove()});f.reset();f.querySelector('[name="Código"]').value='';$('formTitle').textContent='Nova inscrição';$('formSub').textContent='Preencha a ficha em nome do catequizando(a).';$('save').textContent='Salvar inscrição';$('message').textContent='';$('excluir').classList.add('hide');$('excluir').dataset.ok='';$('excluir').textContent='Excluir';$('zapLink').classList.add('hide');$('convite').classList.add('hide');ui()}
+function reset(){f.querySelectorAll('option.extra').forEach(function(o){o.remove()});f.reset();f.querySelector('[name="Código"]').value='';$('formTitle').textContent='Nova inscrição';$('formSub').textContent='Preencha a ficha em nome do catequizando(a).';$('save').textContent='Salvar inscrição';$('message').textContent='';$('excluir').classList.add('hide');$('excluir').dataset.ok='';$('excluir').textContent='Excluir';$('zapLink').classList.add('hide');$('convite').classList.add('hide');$('impFicha').classList.add('hide');ui()}
 function editar(id){var x=cat.lista.find(function(v){return v['Código']===id});if(!x)return;go('form');
- $('formTitle').textContent=x.Nome||'Editar inscrição';$('formSub').textContent=id+' · inscrito em '+(x['Inscrito em']||'—');$('save').textContent='Salvar alterações';$('excluir').classList.remove('hide');
+ $('formTitle').textContent=x.Nome||'Editar inscrição';$('formSub').textContent=id+' · inscrito em '+(x['Inscrito em']||'—');$('save').textContent='Salvar alterações';$('excluir').classList.remove('hide');$('impFicha').classList.remove('hide');
  Object.keys(x).forEach(function(k){var els=f.querySelectorAll('[name="'+k+'"]');if(!els.length)return;
   if(els[0].type==='checkbox'){var l=lst(x[k]);els.forEach(function(e){e.checked=l.indexOf(e.value)>=0})}
   else if(els[0].type==='radio'){els.forEach(function(e){e.checked=e.value===x[k]})}
@@ -210,6 +216,32 @@ function salvar(e){e.preventDefault();var o={};new FormData(f).forEach(function(
 function excluir(){var b=$('excluir'),id=f.querySelector('[name="Código"]').value;if(!id)return;
  if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Confirmar exclusão';setTimeout(function(){b.dataset.ok='';b.textContent='Excluir'},4000);return}
  b.disabled=true;srv().withSuccessHandler(function(){b.disabled=false;toast('Inscrição '+id+' excluída.');load();go('lista')}).withFailureHandler(function(err){b.disabled=false;toast(err.message||'Erro ao excluir.',true)}).excluirInscricao(id)}
+// Monta as fichas no modelo da paróquia e abre a impressão do aparelho (que também salva em PDF). Status e observações da coordenação ficam de fora.
+function fichaImpressa(x){
+ var v=function(k){return esc(x[k]||'')},op=function(n,s){return '( '+(s?'X':'&nbsp;&nbsp;')+' ) '+n},tr=function(c,k){return '<tr'+(k?' class="'+k+'"':'')+'>'+c+'</tr>'},td=function(r,h,n){return '<td colspan="'+(n||12)+'">'+r+' '+h+'</td>'},
+  ps=x['Possui sacramento'],end=[x.Rua,x['Número']&&'nº '+x['Número'],x.Bairro,x.Cidade].filter(Boolean).map(esc).join(', ');
+ return '<section class="fi"><header><img src="brasao-diocese.jpg" alt=""><div>DIOCESE DE PARNAÍBA<br>PARÓQUIA SAGRADO CORAÇÃO DE JESUS<br>INICIAÇÃO À VIDA CRISTÃ</div><img src="logo-ivc.png" alt=""></header><table>'+
+  tr('<td colspan="12" class="c t">FICHA DE INSCRIÇÃO DO CATEQUIZANDO (A)</td>')+
+  tr('<td colspan="12" class="c">'+['Criança','Jovem','Adulto'].map(function(n){return op(n.toUpperCase(),x.Faixa===n)}).join(' &nbsp; &nbsp; &nbsp; &nbsp; ')+'</td>')+
+  tr(td('NOME:',v('Nome'),8)+td('D/N:',v('Nascimento')||'____/____/______',4))+
+  tr(td('TELEFONE:',v('WhatsApp')))+tr(td('ENDEREÇO:',end))+
+  tr(td('NOME DA MÃE:',v('Mãe')))+tr(td('NOME DO PAI:',v('Pai')))+
+  tr(td('NOME DOS RESPONSÁVEIS (caso seja criança ou jovem):',v('Responsáveis')))+
+  tr(td('SACRAMENTO QUE BUSCA:',v('Sacramentos buscados')))+
+  tr(td('POSSUI SACRAMENTO:',op('SIM',ps==='Sim')+' &nbsp; '+op('NÃO',ps==='Não')+' &nbsp; &nbsp; Se sim, quais: '+v('Já recebeu')))+
+  (lst(x['Já recebeu']).indexOf('Batismo')>=0?tr(td('LOCAL DO BATISMO:',v('Local do batismo'),8)+td('DATA:',v('Data do batismo'),4))+tr(td('PADRINHOS:',v('Padrinhos'))):'')+
+  tr(td('POR QUE BUSCA A CATEQUESE:',v('Por que busca a catequese')),'alta')+
+  tr(td('ALGUMA OBSERVAÇÃO:',v('Observação do inscrito')),'alta')+
+  tr(td('TURMA:',v('Turma')))+
+  '</table><footer>Inscrição '+v('Código')+(x['Inscrito em']?' · recebida em '+v('Inscrito em'):'')+'</footer></section>'}
+function imprimir(l){
+ if(!l.length)return toast('Nenhuma ficha para imprimir.',true);
+ var b=document.body,tit=document.title,box=$('impressao');box.innerHTML=l.map(fichaImpressa).join('');
+ var abre=function(){b.classList.add('imprimindo');document.title=l.length===1?'Ficha de inscrição - '+(l[0].Nome||l[0]['Código']):'Fichas de inscrição da catequese';
+  // No iPhone a impressão continua depois que print() retorna; por isso a ficha só é desfeita no próximo toque.
+  document.addEventListener('pointerdown',function(){b.classList.remove('imprimindo');document.title=tit;box.innerHTML=''},{once:true,capture:true});window.print()};
+ var im=Array.prototype.slice.call(box.querySelectorAll('img'));
+ if(im.every(function(i){return i.complete}))abre();else Promise.all(im.map(function(i){return i.decode().catch(function(){})})).then(abre)}
 function fillCfg(){var c=$('cfg');['Criança','Jovem','Adulto','Link das inscrições'].forEach(function(k){c.querySelector('[name="'+k+'"]').value=cat.config[k]||''})}
 function salvarCfg(e){e.preventDefault();var o={};new FormData($('cfg')).forEach(function(v,k){o[k]=v});var b=$('cfgSave');b.disabled=true;
  srv().withSuccessHandler(function(c){b.disabled=false;cat.config=c;fillCfg();$('cfgMsg').textContent='Links salvos.';toast('Links salvos.')}).withFailureHandler(function(err){b.disabled=false;$('cfgMsg').textContent=err.message;toast(err.message||'Erro ao salvar.',true)}).salvarConfig(o)}
