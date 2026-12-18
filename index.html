@@ -93,7 +93,7 @@
   <div class="form-section"><h2>04　Sobre o catequizando(a)</h2><p>Respostas da ficha.</p>
    <div class="grid"><label class="span4">Por que está buscando a catequese?<textarea name="Por que busca a catequese"></textarea></label><label class="span4">Observação do inscrito<textarea name="Observação do inscrito"></textarea></label></div></div>
   <div class="form-section"><h2>05　Acompanhamento da coordenação</h2><p>Visível só para a coordenação.</p>
-   <div class="grid"><label>Status<select name="Status"><option>Novo</option><option>Contatado</option><option>Em turma</option><option>Desistiu</option></select></label><label>Turma<input name="Turma" placeholder="Ex.: Crisma – sábado 16h"></label>
+   <div class="grid"><label>Status<select name="Status"><option>Novo</option><option>Contatado</option><option>Em turma</option><option>Desistiu</option></select></label><label>Turma<select name="Turma"><option value="">Selecione a turma</option><optgroup label="Crisma"><option>Crisma – Sábado às 15h</option><option>Crisma – Sábado às 17h</option><option>Crisma – Sábado às 19h</option></optgroup></select></label>
     <label class="span4">Observações da coordenação<textarea name="Observações da coordenação"></textarea></label></div></div>
   <div class="form-actions"><span id="message"></span><a id="zapLink" class="outline hide" target="_blank" rel="noopener">Conversar no WhatsApp</a><button type="button" class="danger-btn hide" id="excluir">Excluir</button><button type="button" class="outline" data-go="lista">Cancelar</button><button type="submit" id="save" class="primary">Salvar inscrição</button></div>
  </form>
@@ -182,14 +182,14 @@ function renderLista(){
 function pessoa(x){var n=x.Nome||'Sem nome',ini=n.split(' ').filter(Boolean).slice(0,2).map(function(v){return v[0]}).join('').toUpperCase();return '<div class="person"><span class="avatar">'+esc(ini)+'</span><span><b>'+esc(n)+'</b><small>'+esc(x['Código']||'')+' · '+esc(x.WhatsApp||'Sem WhatsApp')+'</small></span></div>'}
 function badge(v){v=v||'Novo';var c=v==='Desistiu'?'danger':v==='Novo'?'warn':v==='Em turma'?'good':'';return '<span class="badge '+c+'">'+esc(v)+'</span>'}
 function go(p){if(p==='form')reset();document.querySelectorAll('.page').forEach(function(x){x.classList.toggle('active',x.id===p+'Page')});document.querySelectorAll('.nav').forEach(function(x){x.classList.toggle('active',x.dataset.page===p)});$('nav').classList.remove('open');window.scrollTo(0,0)}
-function reset(){f.reset();f.querySelector('[name="Código"]').value='';$('formTitle').textContent='Nova inscrição';$('formSub').textContent='Preencha a ficha em nome do catequizando(a).';$('save').textContent='Salvar inscrição';$('message').textContent='';$('excluir').classList.add('hide');$('excluir').dataset.ok='';$('excluir').textContent='Excluir';$('zapLink').classList.add('hide');$('convite').classList.add('hide');ui()}
+function reset(){f.querySelectorAll('option.extra').forEach(function(o){o.remove()});f.reset();f.querySelector('[name="Código"]').value='';$('formTitle').textContent='Nova inscrição';$('formSub').textContent='Preencha a ficha em nome do catequizando(a).';$('save').textContent='Salvar inscrição';$('message').textContent='';$('excluir').classList.add('hide');$('excluir').dataset.ok='';$('excluir').textContent='Excluir';$('zapLink').classList.add('hide');$('convite').classList.add('hide');ui()}
 function editar(id){var x=cat.lista.find(function(v){return v['Código']===id});if(!x)return;go('form');
  $('formTitle').textContent=x.Nome||'Editar inscrição';$('formSub').textContent=id+' · inscrito em '+(x['Inscrito em']||'—');$('save').textContent='Salvar alterações';$('excluir').classList.remove('hide');
  Object.keys(x).forEach(function(k){var els=f.querySelectorAll('[name="'+k+'"]');if(!els.length)return;
   if(els[0].type==='checkbox'){var l=lst(x[k]);els.forEach(function(e){e.checked=l.indexOf(e.value)>=0})}
   else if(els[0].type==='radio'){els.forEach(function(e){e.checked=e.value===x[k]})}
   else if(els[0].type==='date'){els[0].value=iso(x[k])}
-  else els[0].value=x[k]||(k==='Status'?'Novo':'')});
+  else{var v=x[k]||(k==='Status'?'Novo':'');if(k==='Turma'&&v&&!Array.prototype.some.call(els[0].options,function(o){return o.value===v}))els[0].add(Object.assign(new Option(v,v),{className:'extra'}));els[0].value=v}});
  var d=String(x.WhatsApp||'').replace(/\D/g,'');if(d.length>=10){$('zapLink').href='https://wa.me/'+(d.length<=11?'55':'')+d;$('zapLink').classList.remove('hide');$('convite').classList.remove('hide')}
  ui()}
 function convidar(e){var fx=marcado('Faixa'),g=fx&&cat.config[fx],d=$('zap').value.replace(/\D/g,''),no=function(t){e.preventDefault();toast(t,true)};
