@@ -33,7 +33,9 @@
 </style><style>#login{display:none}.fora .topbar,.fora main{display:none}.fora #login{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:100vh;padding:24px;text-align:center}#login img{width:96px;border-radius:16px}#login p{max-width:420px;margin:0}#loginMsg{color:#ffb4b4}</style><script src="https://accounts.google.com/gsi/client" async></script><style>.abas{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.abas button[aria-pressed=true]{background:#2c405f;color:#a6c7ff;border-color:#86aff6}.linha{display:flex;gap:8px;margin-top:10px}.linha input{flex:1;min-width:0}.linha button,.campo button{flex:none}.campo{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}.campo .grid{margin-top:0}.campo-acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.add{margin-top:14px}
 #impressao{display:none}@page{size:A4;margin:14mm}@media print{body.imprimindo{background:#fff;min-height:0}body.imprimindo>*{display:none!important}body.imprimindo>#impressao{display:block!important}}
 .fi{color:#000;font:12pt/1.35 "Times New Roman",Times,serif;break-after:page}.fi:last-child{break-after:auto}.fi header{display:grid;grid-template-columns:80px 1fr 80px;align-items:center;text-align:center;font-weight:700;font-size:14pt;margin-bottom:16px}.fi header img{height:84px;width:auto;justify-self:center}
-.fi table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}.fi td,.fi tr:last-child td{border:1px solid #000;padding:8px 9px;font-size:12pt;color:#000;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}.fi tr{break-inside:avoid}.fi .c{text-align:center}.fi .t{font-weight:700}.fi .alta td{height:80px}.fi footer{color:#000;font-size:10pt;padding:8px 0 0}</style>
+.fi table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}.fi td,.fi tr:last-child td{border:1px solid #000;padding:8px 9px;font-size:12pt;color:#000;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}.fi tr{break-inside:avoid}.fi .c{text-align:center}.fi .t{font-weight:700}.fi .alta td{height:80px}.fi footer{color:#000;font-size:10pt;padding:8px 0 0}
+.acoes{position:sticky;right:0;background:var(--panel);width:1%}.acoes div{display:flex;gap:8px;justify-content:flex-end}.acoes .edit{white-space:nowrap;text-decoration:none;font:inherit;text-align:center;padding:8px 11px}.edit.zap{background:#1b6b42;border-color:#25a865;color:#fff}.edit.zap.falta{background:none;border-color:var(--line);color:var(--muted)}
+@media(max-width:700px){.acoes{padding:10px}.acoes div{flex-direction:column}}</style>
 </head>
 <body class="fora">
 <section id="login"><img src="brasao-diocese.jpg" alt="Brasão da Diocese de Parnaíba"><h1>Painel Administrativo</h1><p>Coordenação da catequese · Paróquia Sagrado Coração de Jesus</p><div id="gbtn"></div><p id="loginMsg" role="alert"></p><p><a class="link" href="privacidade.html">Privacidade</a></p></section>
@@ -155,7 +157,7 @@ window.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
  $('hamb').onclick=function(){$('nav').classList.toggle('open')};
  ['search','fFaixa','fSacr','fStatus'].forEach(function(id){$(id).addEventListener('input',renderLista)});
- document.body.addEventListener('click',function(e){var b=e.target.closest('[data-edit]');if(b)editar(b.dataset.edit)});
+ document.body.addEventListener('click',function(e){var b=e.target.closest('[data-edit]');if(b)editar(b.dataset.edit);b=e.target.closest('[data-falta]');if(b)toast(b.dataset.falta,true)});
  f.addEventListener('change',ui);f.onsubmit=salvar;
  $('zap').addEventListener('input',mascara);
  $('zapLink').insertAdjacentHTML('afterend','<a id="convite" class="outline hide" target="_blank" rel="noopener" href="#">Enviar convite do grupo</a>');$('convite').onclick=convidar;
@@ -189,14 +191,14 @@ function barras(el,rows){var max=Math.max.apply(null,[1].concat(rows.map(functio
 function sacr(){barras('sacr',['Batismo','Primeira Eucaristia','Crisma','Matrimônio'].map(function(s){return [s,conta(function(x){return lst(x['Sacramentos buscados']).indexOf(s)>=0})]}))}
 function faixas(){barras('faixas',[['Criança',conta(function(x){return x.Faixa==='Criança'})],['Jovem',conta(function(x){return x.Faixa==='Jovem'})],['Adulto',conta(function(x){return x.Faixa==='Adulto'})]].concat(['Novo','Contatado','Em turma','Desistiu'].map(function(s){return ['Status: '+s,conta(function(x){return (x.Status||'Novo')===s})]})))}
 function novos(){var r=cat.lista.filter(function(x){return (x.Status||'Novo')==='Novo'}).slice(-8).reverse();
- $('novosRows').innerHTML=r.length?r.map(function(x){return '<tr><td>'+pessoa(x)+'</td><td>'+esc(x.Faixa||'—')+'</td><td>'+esc(x['Sacramentos buscados']||'—')+'</td><td>'+esc(x['Inscrito em']||'—')+'</td><td><button class="edit" data-edit="'+esc(x['Código'])+'">Abrir</button></td></tr>'}).join(''):'<tr><td colspan="5">Nenhuma inscrição nova.</td></tr>'}
+ $('novosRows').innerHTML=r.length?r.map(function(x){return '<tr><td>'+pessoa(x)+'</td><td>'+esc(x.Faixa||'—')+'</td><td>'+esc(x['Sacramentos buscados']||'—')+'</td><td>'+esc(x['Inscrito em']||'—')+'</td>'+acoes(x)+'</tr>'}).join(''):'<tr><td colspan="5">Nenhuma inscrição nova.</td></tr>'}
 function renderLista(){
  var q=norm($('search').value),fx=$('fFaixa').value,sa=$('fSacr').value,st=$('fStatus').value;
  var l=cat.lista.filter(function(x){var t=norm([x['Código'],x.Nome,x.WhatsApp,x.Bairro,x.Turma].join(' '));return (!q||t.indexOf(q)>=0)&&(!fx||x.Faixa===fx)&&(!sa||lst(x['Sacramentos buscados']).indexOf(sa)>=0)&&(!st||(x.Status||'Novo')===st)});
  l.sort(function(a,b){return norm(a.Nome).localeCompare(norm(b.Nome))});
  cat.visiveis=l;
  $('resultCount').textContent=l.length+' inscrito'+(l.length===1?'':'s');
- $('rows').innerHTML=l.map(function(x){var i=idade(x.Nascimento);return '<tr><td>'+pessoa(x)+'</td><td>'+esc(x.Faixa||'—')+'</td><td>'+(i===''?'—':i+' anos')+'</td><td>'+esc(x['Sacramentos buscados']||'—')+'</td><td>'+esc(x.Bairro||'—')+'</td><td>'+badge(x.Status)+'</td><td>'+esc(x.Turma||'—')+'</td><td><button class="edit" data-edit="'+esc(x['Código'])+'">Editar</button></td></tr>'}).join('');
+ $('rows').innerHTML=l.map(function(x){var i=idade(x.Nascimento);return '<tr><td>'+pessoa(x)+'</td><td>'+esc(x.Faixa||'—')+'</td><td>'+(i===''?'—':i+' anos')+'</td><td>'+esc(x['Sacramentos buscados']||'—')+'</td><td>'+esc(x.Bairro||'—')+'</td><td>'+badge(x.Status)+'</td><td>'+esc(x.Turma||'—')+'</td>'+acoes(x)+'</tr>'}).join('');
  $('empty').classList.toggle('hide',l.length>0)}
 function pessoa(x){var n=x.Nome||'Sem nome',ini=n.split(' ').filter(Boolean).slice(0,2).map(function(v){return v[0]}).join('').toUpperCase();return '<div class="person"><span class="avatar">'+esc(ini)+'</span><span><b>'+esc(n)+'</b><small>'+esc(x['Código']||'')+' · '+esc(x.WhatsApp||'Sem WhatsApp')+'</small></span></div>'}
 function badge(v){v=v||'Novo';var c=v==='Desistiu'?'danger':v==='Novo'?'warn':v==='Em turma'?'good':'';return '<span class="badge '+c+'">'+esc(v)+'</span>'}
@@ -212,12 +214,16 @@ function editar(id){var x=cat.lista.find(function(v){return v['Código']===id});
  extrasEls().forEach(function(e){var v=x[e.dataset.campo]||'';poe(e,e.type==='date'?iso(v):v)});
  var d=String(x.WhatsApp||'').replace(/\D/g,'');if(d.length>=10){$('zapLink').href='https://wa.me/'+(d.length<=11?'55':'')+d;$('zapLink').classList.remove('hide');$('convite').classList.remove('hide')}
  ui()}
-function convidar(e){var fx=marcado('Faixa'),g=fx&&cat.config[fx],d=$('zap').value.replace(/\D/g,''),no=function(t){e.preventDefault();toast(t,true)};
- if(!fx)return no('Marque se é criança, jovem ou adulto.');
- if(!g)return no('Cadastre o link do grupo de '+fx+' em Configurações.');
- if(d.length<10)return no('Confira o WhatsApp com DDD.');
- var m='Olá! Recebemos a inscrição de '+$('nome').value.trim()+' na catequese da Paróquia Sagrado Coração de Jesus. Entre no grupo da turma por este link: '+g;
- $('convite').href='https://wa.me/'+(d.length<=11?'55':'')+d+'?text='+encodeURIComponent(m)}
+// Link do WhatsApp com o convite do grupo da faixa, ou o motivo de ainda não dar para enviar.
+function convite(fx,nome,zap){var g=fx&&cat.config[fx],d=String(zap||'').replace(/\D/g,'');
+ if(!fx)return {falta:'Marque na ficha se é criança, jovem ou adulto.'};
+ if(!g)return {falta:'Cadastre o link do grupo de '+fx+' em Configurações.'};
+ if(d.length<10)return {falta:'Confira na ficha o WhatsApp com DDD.'};
+ var m='Olá! Recebemos a inscrição de '+String(nome||'').trim()+' na catequese da Paróquia Sagrado Coração de Jesus. Entre no grupo da turma por este link: '+g;
+ return {url:'https://wa.me/'+(d.length<=11?'55':'')+d+'?text='+encodeURIComponent(m)}}
+function convidar(e){var c=convite(marcado('Faixa'),$('nome').value,$('zap').value);if(c.falta){e.preventDefault();toast(c.falta,true)}else $('convite').href=c.url}
+function acoes(x){var c=convite(x.Faixa,x.Nome,x.WhatsApp),t='Adicionar ao grupo',a=' aria-label="Adicionar ao grupo do WhatsApp: '+esc(x.Nome||'')+'"';
+ return '<td class="acoes"><div>'+(c.url?'<a class="edit zap" target="_blank" rel="noopener" href="'+esc(c.url)+'"'+a+'>'+t+'</a>':'<button type="button" class="edit zap falta" data-falta="'+esc(c.falta)+'"'+a+'>'+t+'</button>')+'<button type="button" class="edit" data-edit="'+esc(x['Código'])+'">Abrir</button></div></td>'}
 function marcado(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
 function todos(n){return Array.prototype.map.call(f.querySelectorAll('input[name="'+n+'"]:checked'),function(e){return e.value})}
 function ui(){var fx=marcado('Faixa'),sim=marcado('Possui sacramento')==='Sim';$('respBox').classList.toggle('hide',!(fx==='Criança'||fx==='Jovem'));$('recBox').classList.toggle('hide',!sim);$('batBox').classList.toggle('hide',!(sim&&todos('Já recebeu').indexOf('Batismo')>=0))}
@@ -285,7 +291,7 @@ function salvarAj(e){e.preventDefault();
  srv().withSuccessHandler(function(c){cat.config=c;fillAj();montaFicha();fim('Turmas e campos salvos.');load()}).withFailureHandler(function(err){fim(err.message||'Erro ao salvar.',true)}).salvarAjustes(a)}
 function fillCfg(){var c=$('cfg');['Criança','Jovem','Adulto','Link das inscrições'].forEach(function(k){c.querySelector('[name="'+k+'"]').value=cat.config[k]||''})}
 function salvarCfg(e){e.preventDefault();var o={};new FormData($('cfg')).forEach(function(v,k){o[k]=v});var b=$('cfgSave');b.disabled=true;
- srv().withSuccessHandler(function(c){b.disabled=false;cat.config=c;fillCfg();$('cfgMsg').textContent='Links salvos.';toast('Links salvos.')}).withFailureHandler(function(err){b.disabled=false;$('cfgMsg').textContent=err.message;toast(err.message||'Erro ao salvar.',true)}).salvarConfig(o)}
+ srv().withSuccessHandler(function(c){b.disabled=false;cat.config=c;fillCfg();render();$('cfgMsg').textContent='Links salvos.';toast('Links salvos.')}).withFailureHandler(function(err){b.disabled=false;$('cfgMsg').textContent=err.message;toast(err.message||'Erro ao salvar.',true)}).salvarConfig(o)}
 function mascara(e){var d=e.target.value.replace(/\D/g,'').slice(0,11),v=d;if(d.length>2)v='('+d.slice(0,2)+') '+d.slice(2);if(d.length>6)v='('+d.slice(0,2)+') '+d.slice(2,d.length>10?7:6)+'-'+d.slice(d.length>10?7:6);e.target.value=v}
 function lst(s){return String(s||'').split(',').map(function(x){return x.trim()}).filter(Boolean)}
 function iso(s){var m=String(s||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:''}
