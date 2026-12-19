@@ -35,8 +35,10 @@
 .fi{color:#000;font:12pt/1.35 "Times New Roman",Times,serif;break-after:page}.fi:last-child{break-after:auto}.fi header{display:grid;grid-template-columns:80px 1fr 80px;align-items:center;text-align:center;font-weight:700;font-size:14pt;margin-bottom:16px}.fi header img{height:84px;width:auto;justify-self:center}
 .fi table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}.fi td,.fi tr:last-child td{border:1px solid #000;padding:8px 9px;font-size:12pt;color:#000;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}.fi tr{break-inside:avoid}.fi .c{text-align:center}.fi .t{font-weight:700}.fi .alta td{height:80px}.fi footer{color:#000;font-size:10pt;padding:8px 0 0}
 .acoes{position:sticky;right:0;background:var(--panel);width:1%}.acoes div{display:flex;gap:8px;justify-content:flex-end}.acoes .edit{white-space:nowrap;text-decoration:none;font:inherit;text-align:center;padding:8px 11px}.edit.zap{background:#1b6b42;border-color:#25a865;color:#fff}.edit.zap.falta{background:none;border-color:var(--line);color:var(--muted)}
+.troca select{height:38px;width:100%;min-width:125px;max-width:230px;background:#172333;border:1px solid #3a4b61;color:#ecf2fa;border-radius:9px;padding:0 8px;font:inherit;cursor:pointer}.troca select:focus{outline:none;border-color:#86aff6;box-shadow:0 0 0 3px #86aff633}.troca select:disabled{opacity:.55}.troca select.warn{background:#453a25;color:#ffdc9c}.troca select.good{background:#1b403b;color:#93eed9}.troca select.danger{background:#422c34;color:#ffbaba}.troca option{background:#172333;color:#ecf2fa}.person .resumo{display:none}
+@media(max-width:700px){.cartao,.cartao tbody{display:block;min-width:0;width:100%}.cartao thead,.cartao td{display:none}.cartao tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:15px;border-bottom:1px solid var(--line)}.cartao tr:last-child{border:0}.cartao td.quem,.cartao td.troca,.cartao td.acoes{display:block;padding:0;border:0}.cartao td.quem,.cartao td.acoes{grid-column:1/-1}.cartao td.acoes{position:static;width:auto}.cartao .acoes div{flex-direction:row!important}.cartao .acoes .edit{flex:1}.cartao .acoes .zap{flex:2}.cartao .badge.falta{max-width:none}.cartao .person .resumo{display:block}.troca select{height:42px;min-width:0;max-width:none;font-size:16px}}
 .badge.falta{display:inline-block;margin-top:6px;white-space:normal;border-radius:8px;line-height:1.35;max-width:300px}#incBox{border-color:#7a6130}#incBox.ok{border-color:var(--line)}@media(min-width:701px){#incBox .badge.falta{display:none}}#faltaFicha{background:#443821;color:#ffdc9c;border-radius:12px;padding:13px;margin:18px 0 0}
-@media(max-width:700px){.badge.falta{max-width:138px}#incBox .badge.falta{max-width:none}#incBox table{min-width:0}#incBox th:nth-child(2),#incBox .col-falta{display:none}#incBox .person{min-width:0}.acoes{padding:10px}.acoes div{flex-direction:column}}</style>
+@media(max-width:700px){.badge.falta{max-width:none}#incBox table{min-width:0}#incBox th:nth-child(2),#incBox .col-falta{display:none}#incBox .person{min-width:0}.acoes{padding:10px}.acoes div{flex-direction:column}}</style>
 </head>
 <body class="fora">
 <section id="login"><img src="brasao-diocese.jpg" alt="Brasão da Diocese de Parnaíba"><h1>Painel Administrativo</h1><p>Coordenação da catequese · Paróquia Sagrado Coração de Jesus</p><div id="gbtn"></div><p id="loginMsg" role="alert"></p><p><a class="link" href="privacidade.html">Privacidade</a></p></section>
@@ -50,14 +52,14 @@
  <div id="loading" class="loading">Carregando as inscrições…</div>
  <div id="dashboard" class="hide">
   <div class="stats" id="stats"></div>
+  <article class="panel bottom"><div class="panel-head"><div><h2>Status e turma</h2><p>Inscrições novas primeiro. Escolha na lista e a mudança é salva na hora.</p></div><button class="link" id="verTodos">Ver todos →</button></div>
+   <div class="scroll"><table class="wide cartao"><thead><tr><th>Inscrito</th><th>Status</th><th>Turma</th><th>Faixa</th><th>Busca</th><th>Inscrito em</th><th></th></tr></thead><tbody id="novosRows"></tbody></table></div></article>
   <article class="panel bottom" id="incBox"><div class="panel-head"><div><h2 id="incTit">Cadastros incompletos</h2><p id="incSub"></p></div><button class="link" id="incTodos">Ver todos →</button></div>
    <div class="scroll" id="incTab"><table><thead><tr><th>Inscrito</th><th>Falta preencher</th><th></th></tr></thead><tbody id="incRows"></tbody></table></div></article>
   <div class="columns">
    <article class="panel"><div class="panel-head"><div><h2>Sacramentos buscados</h2><p>Um inscrito pode buscar mais de um</p></div><button class="outline" data-go="lista">Ver inscritos</button></div><div id="sacr" class="funnel"></div></article>
    <article class="panel"><div class="panel-head"><div><h2>Por faixa e status</h2><p>Situação de cada inscrição</p></div></div><div id="faixas" class="funnel"></div></article>
   </div>
-  <article class="panel bottom"><div class="panel-head"><div><h2>Inscrições novas</h2><p>Ainda não contatadas pela coordenação</p></div><button class="link" data-go="lista">Ver todos →</button></div>
-   <div class="scroll"><table><thead><tr><th>Inscrito</th><th>Faixa</th><th>Busca</th><th>Inscrito em</th><th></th></tr></thead><tbody id="novosRows"></tbody></table></div></article>
  </div>
 </section>
 
@@ -70,7 +72,7 @@
    <select id="fStatus"><option value="">Todos os status</option><option>Novo</option><option>Contatado</option><option>Em turma</option><option>Desistiu</option></select>
    <select id="fCad" aria-label="Situação do cadastro"><option value="">Todos os cadastros</option><option value="inc">Incompletos</option><option value="ok">Completos</option></select></div>
   <div class="meta"><span id="resultCount"></span><button type="button" class="link" id="impLista">Imprimir fichas desta lista</button><span id="updated"></span></div>
-  <div class="scroll"><table class="wide"><thead><tr><th>Inscrito</th><th>Faixa</th><th>Idade</th><th>Busca</th><th>Bairro</th><th>Status</th><th>Turma</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="scroll"><table class="wide cartao"><thead><tr><th>Inscrito</th><th>Status</th><th>Turma</th><th>Faixa</th><th>Idade</th><th>Busca</th><th>Bairro</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
   <div id="empty" class="empty hide"><b>Nenhuma inscrição encontrada</b><p>Altere os filtros ou cadastre uma nova inscrição.</p></div>
  </article>
 </section>
@@ -140,7 +142,7 @@ var API='https://script.google.com/macros/s/AKfycbw-xI6bom4kxFVQrPfmsFXGl4sG0tA7
 function token(v){try{if(v===undefined)return sessionStorage.getItem('tk')||'';if(v)sessionStorage.setItem('tk',v);else sessionStorage.removeItem('tk')}catch(e){if(v!==undefined)token.v=v}return token.v||''}
 // Faz os pedidos ao app do Google sem usar as contas conectadas no aparelho; quem identifica a pessoa é o login.
 function srv(){var ok=function(){},falha=function(){},o={withSuccessHandler:function(f){ok=f;return o},withFailureHandler:function(f){falha=f;return o}};
- ['getInitialData','salvarInscricao','excluirInscricao','salvarConfig','salvarAjustes'].forEach(function(a){o[a]=function(d){
+ ['getInitialData','salvarInscricao','mudarCampo','excluirInscricao','salvarConfig','salvarAjustes'].forEach(function(a){o[a]=function(d){
   fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({token:token(),acao:a,dado:d})}).then(function(r){return r.json()}).then(function(r){
    if(r.erro){if(r.login)pedirLogin(r.erro);falha(new Error(r.erro))}else ok(r.ok)},function(){falha(new Error('Sem conexão com o sistema. Confira a internet e tente de novo.'))})}});
  return o}
@@ -167,6 +169,8 @@ window.addEventListener('DOMContentLoaded',function(){
  $('zapLink').insertAdjacentHTML('afterend','<a id="convite" class="outline hide" target="_blank" rel="noopener" href="#">Enviar convite do grupo</a>');$('convite').onclick=convidar;
  $('excluir').onclick=excluir;
  $('impFicha').onclick=function(){var id=f.querySelector('[name="Código"]').value;imprimir(cat.lista.filter(function(x){return x['Código']===id}))};
+ document.body.addEventListener('change',function(e){if(e.target.matches('select[data-troca]'))trocar(e.target)});
+ $('verTodos').onclick=function(){['search','fFaixa','fSacr','fStatus','fCad'].forEach(function(i){$(i).value=''});renderLista();go('lista')};
  $('incTodos').onclick=function(){['search','fFaixa','fSacr','fStatus'].forEach(function(i){$(i).value=''});$('fCad').value='inc';renderLista();go('lista')};
  $('impLista').onclick=function(){imprimir(cat.visiveis||[])};
  $('cfg').onsubmit=salvarCfg;$('ajustes').onsubmit=salvarAj;
@@ -211,18 +215,30 @@ function incompletos(){var r=cat.lista.map(function(x){return {x:x,f:faltas(x)}}
  $('incSub').textContent=!n?'Nenhum: todas as fichas estão completas.':n>8?'Os 8 mais recentes. Toque em "Ver todos" para a lista inteira.':'Abra a ficha para completar o que falta.';
  $('incBox').classList.toggle('ok',!n);$('incTab').classList.toggle('hide',!n);$('incTodos').classList.toggle('hide',!n);
  $('incRows').innerHTML=r.slice(0,8).map(function(i){return '<tr><td>'+pessoa(i.x)+'</td><td class="col-falta">'+esc(i.f.join(', '))+'</td><td class="acoes"><div><button type="button" class="edit" data-edit="'+esc(i.x['Código'])+'">Abrir</button></div></td></tr>'}).join('')}
-function novos(){var r=cat.lista.filter(function(x){return (x.Status||'Novo')==='Novo'}).slice(-8).reverse();
- $('novosRows').innerHTML=r.length?r.map(function(x){return '<tr><td>'+pessoa(x)+'</td><td>'+esc(x.Faixa||'—')+'</td><td>'+esc(x['Sacramentos buscados']||'—')+'</td><td>'+esc(x['Inscrito em']||'—')+'</td>'+acoes(x)+'</tr>'}).join(''):'<tr><td colspan="5">Nenhuma inscrição nova.</td></tr>'}
+// Novas primeiro, depois as que ainda não têm turma; quem desistiu fica por último. Dentro de cada grupo, as mais recentes antes.
+function novos(){var peso=function(x){var s=x.Status||'Novo';return s==='Novo'?0:s==='Desistiu'?3:s==='Em turma'&&x.Turma?2:1};
+ var r=cat.lista.map(function(x,i){return {x:x,i:i}}).sort(function(a,b){return peso(a.x)-peso(b.x)||b.i-a.i}).slice(0,10).map(function(o){return o.x});
+ $('novosRows').innerHTML=r.length?r.map(function(x){return '<tr><td class="quem">'+pessoa(x)+'</td>'+listas(x)+'<td>'+esc(x.Faixa||'—')+'</td><td>'+esc(x['Sacramentos buscados']||'—')+'</td><td>'+esc(x['Inscrito em']||'—')+'</td>'+acoes(x)+'</tr>'}).join(''):'<tr><td class="quem" colspan="7">Nenhuma inscrição ainda.</td></tr>'}
+function cor(v){return v==='Desistiu'?'danger':v==='Novo'?'warn':v==='Em turma'?'good':''}
+function listas(x){
+ var sel=function(campo,v,ops,vazio){if(v&&ops.indexOf(v)<0)ops=[v].concat(ops);
+  return '<td class="troca"><select data-troca="'+campo+'" data-cod="'+esc(x['Código'])+'" aria-label="'+campo+' de '+esc(x.Nome||'')+'" class="'+(campo==='Status'?cor(v):'')+'">'+(vazio?'<option value="">'+vazio+'</option>':'')+ops.map(function(o){return '<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></td>'};
+ return sel('Status',x.Status||'Novo',['Novo','Contatado','Em turma','Desistiu'])+sel('Turma',x.Turma||'',cat.config.turmas||[],'Sem turma')}
+// Salva só o campo trocado. As linhas não mudam de lugar na hora, para dar tempo de escolher status e turma da mesma pessoa.
+function trocar(el){var id=el.dataset.cod,campo=el.dataset.troca,novo=el.value,acha=function(){return cat.lista.find(function(v){return v['Código']===id})||{}},antes=acha()[campo]||(campo==='Status'?'Novo':'');
+ var mostra=function(v,espera){document.querySelectorAll('select[data-troca="'+campo+'"]').forEach(function(s){if(s.dataset.cod!==id)return;s.value=v;s.disabled=espera;if(campo==='Status')s.className=cor(v)})};
+ mostra(novo,true);
+ srv().withSuccessHandler(function(){var x=acha();x[campo]=novo;mostra(novo,false);stats();faixas();incompletos();toast((x.Nome||id).split(' ')[0]+' · '+(novo||'Sem turma')+' · salvo')})
+  .withFailureHandler(function(err){mostra(antes,false);toast('Não foi salvo. '+(err.message||''),true)}).mudarCampo({id:id,campo:campo,valor:novo})}
 function renderLista(){
  var q=norm($('search').value),fx=$('fFaixa').value,sa=$('fSacr').value,st=$('fStatus').value,fc=$('fCad').value;
  var l=cat.lista.filter(function(x){var t=norm([x['Código'],x.Nome,x.WhatsApp,x.Bairro,x.Turma].join(' '));return (!q||t.indexOf(q)>=0)&&(!fx||x.Faixa===fx)&&(!sa||lst(x['Sacramentos buscados']).indexOf(sa)>=0)&&(!st||(x.Status||'Novo')===st)&&(!fc||(faltas(x).length>0)===(fc==='inc'))});
  l.sort(function(a,b){return norm(a.Nome).localeCompare(norm(b.Nome))});
  cat.visiveis=l;
  $('resultCount').textContent=l.length+' inscrito'+(l.length===1?'':'s');
- $('rows').innerHTML=l.map(function(x){var i=idade(x.Nascimento);return '<tr><td>'+pessoa(x)+'</td><td>'+esc(x.Faixa||'—')+'</td><td>'+(i===''?'—':i+' anos')+'</td><td>'+esc(x['Sacramentos buscados']||'—')+'</td><td>'+esc(x.Bairro||'—')+'</td><td>'+badge(x.Status)+'</td><td>'+esc(x.Turma||'—')+'</td>'+acoes(x)+'</tr>'}).join('');
+ $('rows').innerHTML=l.map(function(x){var i=idade(x.Nascimento);return '<tr><td class="quem">'+pessoa(x)+'</td>'+listas(x)+'<td>'+esc(x.Faixa||'—')+'</td><td>'+(i===''?'—':i+' anos')+'</td><td>'+esc(x['Sacramentos buscados']||'—')+'</td><td>'+esc(x.Bairro||'—')+'</td>'+acoes(x)+'</tr>'}).join('');
  $('empty').classList.toggle('hide',l.length>0)}
-function pessoa(x){var fa=faltas(x),n=x.Nome||'Sem nome',ini=n.split(' ').filter(Boolean).slice(0,2).map(function(v){return v[0]}).join('').toUpperCase();return '<div class="person"><span class="avatar">'+esc(ini)+'</span><span><b>'+esc(n)+'</b><small>'+esc(x['Código']||'')+' · '+esc(x.WhatsApp||'Sem WhatsApp')+'</small>'+(fa.length?'<span class="badge warn falta">⚠ Falta: '+esc(fa.join(', '))+'</span>':'')+'</span></div>'}
-function badge(v){v=v||'Novo';var c=v==='Desistiu'?'danger':v==='Novo'?'warn':v==='Em turma'?'good':'';return '<span class="badge '+c+'">'+esc(v)+'</span>'}
+function pessoa(x){var fa=faltas(x),n=x.Nome||'Sem nome',ini=n.split(' ').filter(Boolean).slice(0,2).map(function(v){return v[0]}).join('').toUpperCase();return '<div class="person"><span class="avatar">'+esc(ini)+'</span><span><b>'+esc(n)+'</b><small>'+esc(x['Código']||'')+' · '+esc(x.WhatsApp||'Sem WhatsApp')+'</small><small class="resumo">'+esc([x.Faixa,idade(x.Nascimento)!==''&&idade(x.Nascimento)+' anos',x['Sacramentos buscados'],x.Bairro].filter(Boolean).join(' · '))+'</small>'+(fa.length?'<span class="badge warn falta">⚠ Falta: '+esc(fa.join(', '))+'</span>':'')+'</span></div>'}
 function go(p){if(p==='form')reset();document.querySelectorAll('.page').forEach(function(x){x.classList.toggle('active',x.id===p+'Page')});document.querySelectorAll('.nav').forEach(function(x){x.classList.toggle('active',x.dataset.page===p)});$('nav').classList.remove('open');window.scrollTo(0,0)}
 function reset(){f.querySelectorAll('option.extra').forEach(function(o){o.remove()});f.reset();f.querySelector('[name="Código"]').value='';$('formTitle').textContent='Nova inscrição';$('formSub').textContent='Preencha a ficha em nome do catequizando(a).';$('save').textContent='Salvar inscrição';$('message').textContent='';$('excluir').classList.add('hide');$('excluir').dataset.ok='';$('excluir').textContent='Excluir';$('zapLink').classList.add('hide');$('convite').classList.add('hide');$('impFicha').classList.add('hide');$('faltaFicha').classList.add('hide');ui()}
 function editar(id){var x=cat.lista.find(function(v){return v['Código']===id});if(!x)return;go('form');
